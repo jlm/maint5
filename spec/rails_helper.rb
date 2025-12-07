@@ -62,8 +62,7 @@ RSpec.configure do |config|
   # instead of true.
   # Note: JLM 200128: use_transactional_fixtures can interfere with testing Devise using Capybara.
   # See https://github.com/heartcombo/devise/wiki/How-To:-Test-with-Capybara
-  # Just now, it causes the Bar test case to fail in meeting_model_spec.
-  # config.use_transactional_fixtures = true
+  config.use_transactional_fixtures = true
 
   # You can uncomment this line to turn off ActiveRecord support entirely.
   # config.use_active_record = false
