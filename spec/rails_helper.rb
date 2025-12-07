@@ -9,6 +9,8 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 # return unless Rails.env.test?
 require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
+require 'support/controller_helpers'
+require 'support/api_helpers'
 include Warden::Test::Helpers # for login_as
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
@@ -41,10 +43,27 @@ RSpec.configure do |config|
     Rails.root.join('spec/fixtures')
   ]
 
+  config.include Devise::Test::ControllerHelpers, type: :controller
+  config.include ControllerHelpers, type: :controller
+  config.include FactoryBot::Syntax::Methods
+  config.include ApiHelpers
+  # Capybara.default_driver = :rack_test
+  Capybara.default_driver = :selenium_chrome_headless
+  # Capybara.javascript_driver = :apparition
+  Capybara.javascript_driver = :selenium_chrome_headless
+  #   Capybara.register_driver :apparition_c do |app|
+  #     Capybara::Apparition::Driver.new(app, [ browser_options: [ '--auto-open-devtools-for-tabs', '--auto-open-devtools-for-popups'] ] )
+  #   end
+  #   Capybara.javascript_driver = :apparition_c
+  Capybara.default_max_wait_time = 10
+
   # If you're not using ActiveRecord, or you'd prefer not to run each of your
   # examples within a transaction, remove the following line or assign false
   # instead of true.
-  config.use_transactional_fixtures = true
+  # Note: JLM 200128: use_transactional_fixtures can interfere with testing Devise using Capybara.
+  # See https://github.com/heartcombo/devise/wiki/How-To:-Test-with-Capybara
+  # Just now, it causes the Bar test case to fail in meeting_model_spec.
+  # config.use_transactional_fixtures = true
 
   # You can uncomment this line to turn off ActiveRecord support entirely.
   # config.use_active_record = false
