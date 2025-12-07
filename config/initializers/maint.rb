@@ -4,7 +4,7 @@
 module Maint
   class Config
     Importing = false
-    Committee = ENV["COMMITTEE"]
-    Req_url = ENV["REQ_URL"]
+    Committee = ENV["COMMITTEE"] || "unset"
+    Req_url = ENV["REQ_URL"] || "unset"
   end
 end

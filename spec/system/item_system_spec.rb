@@ -26,10 +26,10 @@ RSpec.describe "Item system", type: :system do
       fill_in "Standard", with: "802.1zz"
       fill_in "Clause", with: "1.2"
       fill_in "Subject", with: "A test item"
-      fill_in "Date", with: "2023-04-30"
+      fill_in "Date", with: "30/04/2023"
       click_button "Create Item"
-
-      expect(page).to have_text("Item successfully created") # Item successfully created.
+      sleep 4
+      expect(page).to have_content("Item successfully added") # Item successfully added!
     end
 
     it "allows me to create a minute for an existing item" do
@@ -42,7 +42,7 @@ RSpec.describe "Item system", type: :system do
       # fill_in "Status", with: "Published"
       click_button "Create Minute"
 
-      expect(page).to have_text("Minute successfully created")
+      expect(page).to have_text("Minute successfully added")
     end
   end
 end
