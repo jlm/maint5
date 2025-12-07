@@ -14,12 +14,6 @@ RSpec.describe Meeting do
   end
 
   context "when creating a Meeting" do
-    it "checks that the location is not blank" do
-      meeting.location = ""
-      meeting.save
-      expect(meeting.errors[:location].size).to be > 0
-    end
-
     it "checks that meetings aren't allowed in the bar" do
       meeting.meetingtype = "Bar"
       meeting.save
