@@ -9,13 +9,34 @@ RSpec.describe "Item system", type: :system do
   # let!(:chair) { FactoryBot.create(:chair) }
 
   before do
-    log_in_as_admin
+    just_create_a_user
     FactoryBot.create(:minst)
   end
 
   after do
     clean_up
     # Pointless comment
+  end
+
+  context "Log in", js: true do
+    it "enables me to log in and create an item" do
+      Capybara.current_session.current_window.resize_to(1400, 1400)
+      visit "/"
+      click_on "Admin"
+      fill_in "Email", with: "joe_tester@cuthberts.org"
+      fill_in "Password", with: "fishcakes"
+      click_on "Log in"
+      expect(page).to have_content("Signed in successfully.")
+      click_on "New Item"
+      fill_in "Number", with: "9999"
+      fill_in "Standard", with: "802.1zz"
+      fill_in "Clause", with: "1.2"
+      fill_in "Subject", with: "A test item"
+      fill_in "Date", with: "30/04/2023"
+      click_button "Create Item"
+      sleep 4
+      expect(page).to have_content("Item successfully added") # Item successfully added!
+    end
   end
 
   context "Even without a chair" do
